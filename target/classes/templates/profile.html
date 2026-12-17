@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Nimbus | Quản lý token</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/mainjs.js"></script>
+</head>
+<body data-page="profile">
+<header class="topbar"><a href="/login" class="brand"><span class="logo">J</span> JWT Nimbus</a><button id="logout" class="danger" type="button">Đăng xuất</button></header>
+<main class="dashboard">
+    <div class="pagehead"><div><span class="eyebrow">JWT TOKEN MANAGEMENT</span><h1>Quản lý tài khoản &amp; token</h1><p class="muted">Kiểm tra các API được bảo vệ và vòng đời token trong database.</p></div><span class="pill">● Phiên xác thực</span></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <div class="overview">
+        <section class="panel"><span class="eyebrow">GET /users/me</span><div class="identity"><img src="/images/avatar.svg" alt="Ảnh đại diện"><div><h2 id="fullName">Đang tải…</h2><p id="email" class="muted"></p></div></div><div class="details"><p>Mã người dùng <strong id="user-id">—</strong></p><p>Ngày tạo <strong id="created-at">—</strong></p></div></section>
+        <section class="panel"><span class="eyebrow">PHIÊN HIỆN TẠI</span><h2>Access token &amp; Refresh token</h2><p class="muted">Access token mặc định 1 giờ; refresh token 7 ngày. Refresh sẽ thu hồi cặp token cũ.</p><div class="actions"><button type="button" class="primary" id="refresh">Refresh token</button><button type="button" class="secondary" id="reload">Tải lại dữ liệu</button></div><details class="token-preview"><summary>Xem token để kiểm thử API (chỉ dùng demo)</summary><label for="access-value">Access token</label><textarea id="access-value" readonly rows="3"></textarea><label for="refresh-value">Refresh token</label><textarea id="refresh-value" readonly rows="2"></textarea></details></section>
+    </div>
+    <section class="panel table-panel"><div class="sectionhead"><div><span class="eyebrow">GET /auth/tokens</span><h2>Danh sách phiên đăng nhập</h2><p class="muted">Các bản ghi được đọc từ bảng tokens. Token đã thu hồi không thể xác thực hoặc refresh.</p></div><span class="tag" id="token-count">0 token</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Token ID (jti)</th><th>Ngày cấp</th><th>Hết hạn access</th><th>Hết hạn refresh</th><th>Trạng thái</th><th>Lý do thu hồi</th><th>Thao tác</th></tr></thead><tbody id="token-rows"></tbody></table></div>
+    </section>
+    <section class="panel table-panel"><div class="sectionhead"><div><span class="eyebrow">GET /users</span><h2>Danh sách người dùng</h2><p class="muted">API chỉ truy cập được khi có Bearer JWT hợp lệ.</p></div><span id="user-count" class="tag">0 người dùng</span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Họ và tên</th><th>Email</th><th>Ngày tạo</th></tr></thead><tbody id="user-rows"></tbody></table></div></section>
+</main><footer>Spring Security 6 · Nimbus JOSE + JWT</footer>
+</body>
+</html>
